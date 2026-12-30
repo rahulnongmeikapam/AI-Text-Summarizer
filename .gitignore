@@ -1,0 +1,35 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Backup Files
+*_backup.py
+
+# Temporary Files
+*.tmp
+*.log
+
+# Environment Variables and Secrets
+.env
+.env.*
+
+# IDE Settings
+.vscode/
+.idea/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Temporary Code Inspection Files
+app_final.txt
+app_first_120.txt
+app_middle.txt
+
+# Personal or Sample Documents
+sample.pdf
