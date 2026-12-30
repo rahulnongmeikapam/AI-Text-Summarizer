@@ -272,7 +272,7 @@ The application will open in your default browser. If it does not, open the loca
 
 ## Author
 
-
+Nongmeikapam Rahul Singh
 
 Developed as an AI-based text summarization project using Python, Streamlit, and Hugging Face Transformers.
 
