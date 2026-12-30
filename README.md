@@ -1,4 +1,4 @@
-\# AI Text Summarizer
+# AI Text Summarizer
 
 
 
@@ -10,33 +10,33 @@ Users can paste text or upload PDF documents, choose their preferred summary len
 
 
 
-\## Features
+## Features
 
 
 
-\- \*\*Multiple Input Methods:\*\* Paste text directly or upload a PDF document.
+- **Multiple Input Methods:** Paste text directly or upload a PDF document.
 
-\- \*\*AI-Powered Summarization:\*\* Uses the DistilBART model (`sshleifer/distilbart-cnn-12-6`).
+- **AI-Powered Summarization:** Uses the DistilBART model (`sshleifer/distilbart-cnn-12-6`).
 
-\- \*\*Hybrid Summarization:\*\* Combines AI-generated chunk summaries with source-sentence selection.
+- **Hybrid Summarization:** Combines AI-generated chunk summaries with source-sentence selection.
 
-\- \*\*Long Document Support:\*\* Splits lengthy documents into manageable chunks.
+- **Long Document Support:** Splits lengthy documents into manageable chunks.
 
-\- \*\*Three Summary Lengths:\*\* Choose Short, Medium, or Detailed.
+- **Three Summary Lengths:** Choose Short, Medium, or Detailed.
 
-\- \*\*Two Output Formats:\*\* Display summaries as paragraphs or bullet points.
+- **Two Output Formats:** Display summaries as paragraphs or bullet points.
 
-\- \*\*PDF Text Extraction:\*\* Extracts text page by page using PyPDF.
+- **PDF Text Extraction:** Extracts text page by page using PyPDF.
 
-\- \*\*Summary Statistics:\*\* Displays original word count, summary word count, and text reduction percentage.
+- **Summary Statistics:** Displays original word count, summary word count, and text reduction percentage.
 
-\- \*\*Download Option:\*\* Download the generated summary as a `.txt` file.
+- **Download Option:** Download the generated summary as a `.txt` file.
 
-\- \*\*Error Handling:\*\* Handles empty input, short text, encrypted PDFs, and documents without extractable text.
+- **Error Handling:** Handles empty input, short text, encrypted PDFs, and documents without extractable text.
 
 
 
-\## Technologies Used
+## Technologies Used
 
 
 
@@ -60,7 +60,7 @@ Users can paste text or upload PDF documents, choose their preferred summary len
 
 
 
-\## Project Structure
+## Project Structure
 
 
 
@@ -74,7 +74,7 @@ AI-Text-Summarizer/
 
 ├── summarizer.py           # Hybrid summarization logic
 
-├── pdf\_utils.py            # PDF text extraction
+├── pdf_utils.py            # PDF text extraction
 
 ├── requirements.txt        # Project dependencies
 
@@ -82,19 +82,19 @@ AI-Text-Summarizer/
 
 │
 
-├── test\_model.py           # Model testing
+├── test_model.py           # Model testing
 
-├── test\_pdf.py             # PDF extraction testing
+├── test_pdf.py             # PDF extraction testing
 
-├── test\_long\_document.py   # Long document testing
+├── test_long_document.py   # Long document testing
 
-└── test\_no\_headings.py     # Document without headings testing
+└── test_no_headings.py     # Document without headings testing
 
 ```
 
 
 
-\## How It Works
+## How It Works
 
 
 
@@ -102,23 +102,23 @@ The application follows a hybrid summarization workflow:
 
 
 
-1\. \*\*Input Processing:\*\* Accepts text pasted by the user or extracts text from an uploaded PDF.
+1\. **Input Processing:** Accepts text pasted by the user or extracts text from an uploaded PDF.
 
-2\. \*\*Text Cleaning:\*\* Removes unnecessary whitespace and prepares the document for processing.
+2\. **Text Cleaning:** Removes unnecessary whitespace and prepares the document for processing.
 
-3\. \*\*Document Chunking:\*\* Divides lengthy documents into smaller sections or chunks while preserving relevant context.
+3\. **Document Chunking:** Divides lengthy documents into smaller sections or chunks while preserving relevant context.
 
-4\. \*\*AI Summarization:\*\* Uses DistilBART to generate intermediate summaries for each chunk.
+4\. **AI Summarization:** Uses DistilBART to generate intermediate summaries for each chunk.
 
-5\. \*\*Sentence Ranking:\*\* Evaluates original document sentences using AI relevance, sentence position, and topic diversity.
+5\. **Sentence Ranking:** Evaluates original document sentences using AI relevance, sentence position, and topic diversity.
 
-6\. \*\*Summary Generation:\*\* Selects relevant sentences from the original document and reconstructs the final summary in the original content order.
+6\. **Summary Generation:** Selects relevant sentences from the original document and reconstructs the final summary in the original content order.
 
-7\. \*\*Output Formatting:\*\* Displays the result as a paragraph or bullet points, with summary statistics and a download option.
+7\. **Output Formatting:** Displays the result as a paragraph or bullet points, with summary statistics and a download option.
 
 
 
-\### Hybrid Summarization Strategy
+### Hybrid Summarization Strategy
 
 
 
@@ -130,11 +130,11 @@ The sentence-ranking mechanism considers:
 
 
 
-\- AI relevance: 50%
+- AI relevance: 50%
 
-\- Position score: 25%
+- Position score: 25%
 
-\- Topic diversity: 25%
+- Topic diversity: 25%
 
 
 
@@ -142,11 +142,11 @@ This approach aims to preserve important information from the source document wh
 
 
 
-\## Installation and Setup
+## Installation and Setup
 
 
 
-\### 1. Clone the Repository
+### 1. Clone the Repository
 
 
 
@@ -164,7 +164,7 @@ Replace `your-username` with your GitHub username.
 
 
 
-\### 2. Create a Virtual Environment
+### 2. Create a Virtual Environment
 
 
 
@@ -176,7 +176,7 @@ python -m venv venv
 
 
 
-\### 3. Activate the Virtual Environment
+### 3. Activate the Virtual Environment
 
 
 
@@ -192,7 +192,7 @@ For Windows PowerShell:
 
 
 
-\### 4. Install Dependencies
+### 4. Install Dependencies
 
 
 
@@ -204,7 +204,7 @@ pip install -r requirements.txt
 
 
 
-\### 5. Run the Application
+### 5. Run the Application
 
 
 
@@ -220,57 +220,57 @@ The application will open in your default browser. If it does not, open the loca
 
 
 
-\*\*Note:\*\* The first execution may take longer because the pre-trained DistilBART model needs to be downloaded from Hugging Face.
+**Note:** The first execution may take longer because the pre-trained DistilBART model needs to be downloaded from Hugging Face.
 
 
 
-\## Requirements
+## Requirements
 
 
 
-\- Python 3.13.0 (development environment)
+- Python 3.13.0 (development environment)
 
-\- Internet connection for the initial model download
+- Internet connection for the initial model download
 
-\- Sufficient memory and storage for the model and dependencies
-
-
-
-\## Limitations
+- Sufficient memory and storage for the model and dependencies
 
 
 
-\- Scanned PDFs and image-only documents are not supported because OCR has not been implemented.
-
-\- PDF extraction works with text-based PDF documents.
-
-\- Summarization quality depends on the input document and the relevance of its sentences.
-
-\- The model runs on CPU in the current implementation, so processing lengthy documents may take time.
-
-\- The final summary uses selected source sentences, so some paraphrasing and flexibility of fully generative summarization are sacrificed.
+## Limitations
 
 
 
-\## Future Improvements
+- Scanned PDFs and image-only documents are not supported because OCR has not been implemented.
+
+- PDF extraction works with text-based PDF documents.
+
+- Summarization quality depends on the input document and the relevance of its sentences.
+
+- The model runs on CPU in the current implementation, so processing lengthy documents may take time.
+
+- The final summary uses selected source sentences, so some paraphrasing and flexibility of fully generative summarization are sacrificed.
 
 
 
-\- Add OCR support for scanned PDF documents.
-
-\- Improve sentence selection and summary coverage.
-
-\- Add support for DOCX and other document formats.
-
-\- Introduce additional summarization models.
-
-\- Add multilingual summarization.
-
-\- Improve processing speed and user experience.
+## Future Improvements
 
 
 
-\## Author
+- Add OCR support for scanned PDF documents.
+
+- Improve sentence selection and summary coverage.
+
+- Add support for DOCX and other document formats.
+
+- Introduce additional summarization models.
+
+- Add multilingual summarization.
+
+- Improve processing speed and user experience.
+
+
+
+## Author
 
 
 
@@ -278,9 +278,9 @@ Developed as an AI-based text summarization project using Python, Streamlit, and
 
 
 
-\---
+---
 
 
 
-\*\*AI Text Summarizer – Turning lengthy documents into concise information.\*\*
+**AI Text Summarizer – Turning lengthy documents into concise information.**
 
