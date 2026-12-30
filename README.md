@@ -152,7 +152,7 @@ This approach aims to preserve important information from the source document wh
 
 ```bash
 
-git clone https://github.com/your-username/AI-Text-Summarizer.git
+git clone https://github.com/rahulnongmeikapam/AI-Text-Summarizer.git
 
 cd AI-Text-Summarizer
 
