@@ -91,7 +91,16 @@ AI-Text-Summarizer/
 └── test_no_headings.py     # Document without headings testing
 
 ```
+## Application Screenshots
 
+### Main Interface
+![Main application interface](screenshots/app_home.png)
+
+### Generated Summary
+![Generated summary with analytics](screenshots/generated_summary.png)
+
+### PDF Upload and Text Extraction
+![PDF upload interface](screenshots/pdf_upload.png)
 
 
 ## How It Works

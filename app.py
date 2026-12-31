@@ -43,7 +43,6 @@ if "summary_style" not in st.session_state:
 # 3. HELPER FUNCTIONS
 # --------------------------------
 
-
 def format_summary_as_bullets(summary):
     """
     Convert summaries into Markdown bullet points while preserving
@@ -69,14 +68,12 @@ def format_summary_as_bullets(summary):
             )
             continue
 
-        # Keep a likely CV name/contact line as normal text.
         if block_index == 0 and "@" in block and "|" in block:
             formatted_blocks.append(block)
             continue
 
         block = re.sub(r"(?m)^\s*[-*•]\s*", "", block)
 
-        # Split inline CV bullets and normal sentences.
         items = [
             item.strip()
             for item in re.split(r"\s*•\s*", block)
@@ -86,6 +83,7 @@ def format_summary_as_bullets(summary):
         bullet_points = []
 
         for item in items:
+
             item = re.sub(r"\s+", " ", item).strip()
 
             sentences = re.split(
@@ -94,6 +92,7 @@ def format_summary_as_bullets(summary):
             )
 
             for sentence in sentences:
+
                 sentence = sentence.strip()
 
                 if sentence:
@@ -106,37 +105,232 @@ def format_summary_as_bullets(summary):
 
 
 def count_words(text):
-    """
-    Count words in the provided text.
-    """
+    """Count words in the provided text."""
 
     return len(text.split())
 
 
 # --------------------------------
-# 4. CUSTOM STYLING
+# 4. CUSTOM UI STYLING
 # --------------------------------
 
 st.markdown("""
 <style>
-    .main-title {
-        font-size: 38px;
-        font-weight: 700;
-        color: #6941C6;
-        text-align: center;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif !important;
+}
+
+input, textarea, button {
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Main application background */
+
+.stApp {
+    background-color: #10111A;
+    color: #E8EAF0;
+}
+
+/* Main content width and spacing */
+
+.block-container {
+    max-width: 1150px;
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+}
+
+/* Header */
+
+.hero {
+    text-align: center;
+    padding: 2.2rem 1rem 2rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(124, 92, 255, 0.13);
+    color: #B9A7FF;
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    border-radius: 30px;
+    padding: 6px 15px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: #F4F2FF;
+    letter-spacing: -1.5px;
+    margin-bottom: 10px;
+}
+
+.hero-title span {
+    color: #9B7BFF;
+}
+
+.hero-subtitle {
+    color: #A5A7B5;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Section headings */
+
+.section-heading {
+    color: #F0EEFF;
+    font-size: 21px;
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.section-description {
+    color: #999CAD;
+    font-size: 14px;
+    margin-bottom: 1rem;
+}
+
+/* Input and result containers */
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #191A26;
+    border: 1px solid #303044;
+    border-radius: 14px;
+}
+
+/* Text area */
+
+.stTextArea textarea {
+    background-color: #12131D !important;
+    color: #F0F0F5 !important;
+    border: 1px solid #38384E !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+}
+
+.stTextArea textarea:focus {
+    border-color: #8B6CFF !important;
+    box-shadow: 0 0 0 1px #8B6CFF !important;
+}
+
+/* Select boxes */
+
+.stSelectbox div[data-baseweb="select"] > div {
+    background-color: #191A26;
+    border-color: #38384E;
+    border-radius: 9px;
+}
+
+/* Radio buttons */
+
+.stRadio label {
+    color: #E5E5EF;
+}
+
+/* File uploader */
+
+div[data-testid="stFileUploader"] {
+    background-color: #12131D;
+    border: 1px dashed #62518F;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* Primary button */
+
+.stButton button[kind="primary"] {
+    background: linear-gradient(90deg, #7451E8, #956BFF);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 650;
+    transition: all 0.2s ease;
+}
+
+.stButton button[kind="primary"]:hover {
+    background: linear-gradient(90deg, #896AFF, #A783FF);
+    box-shadow: 0 4px 18px rgba(137, 106, 255, 0.25);
+}
+
+/* Download button */
+
+.stDownloadButton button {
+    background-color: #252039;
+    color: #C8B8FF;
+    border: 1px solid #7258C8;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.stDownloadButton button:hover {
+    border-color: #A58AFF;
+    color: white;
+}
+
+/* Metrics */
+
+div[data-testid="stMetric"] {
+    background-color: #191A26;
+    border: 1px solid #303044;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+/* Captions */
+
+.stCaption {
+    color: #9294A5;
+}
+
+/* Dividers */
+
+hr {
+    border-color: #303044;
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    color: #77798A;
+    font-size: 13px;
+    padding: 15px 0 5px 0;
+}
+
+.footer span {
+    color: #A78BFA;
+    font-weight: 600;
+}
+
+/* Responsive title */
+
+@media (max-width: 768px) {
+
+    .hero-title {
+        font-size: 32px;
     }
 
-    .subtitle {
-        text-align: center;
-        color: gray;
-        font-size: 16px;
-        margin-bottom: 30px;
+    .hero-subtitle {
+        font-size: 14px;
     }
 
-    .section-title {
-        font-size: 21px;
-        font-weight: 600;
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
+
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -145,123 +339,152 @@ st.markdown("""
 # 5. APPLICATION HEADER
 # --------------------------------
 
-st.markdown(
-    '<div class="main-title">📝 AI Text Summarizer</div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div class="hero">
 
-st.markdown(
-    '<div class="subtitle">'
-    'Transform lengthy text into concise, meaningful summaries using AI.'
-    '</div>',
-    unsafe_allow_html=True
-)
+    <div class="hero-badge">
+        AI-POWERED DOCUMENT TOOL
+    </div>
 
-st.divider()
+    <div class="hero-title">
+        📝 AI Text <span>Summarizer</span>
+    </div>
+
+    <div class="hero-subtitle">
+        Transform lengthy documents into concise,
+        meaningful summaries in seconds.
+    </div>
+
+</div>
+""")
 
 
 # --------------------------------
 # 6. INPUT SOURCE SELECTION
 # --------------------------------
 
-st.markdown("### 📄 Choose Your Input")
+st.markdown(
+    '<div class="section-heading">📄 Choose Your Input</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="section-description">'
+    'Select how you would like to provide your content.'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 input_mode = st.radio(
-    "Select how you want to provide your content:",
+    "Input source",
     ["Paste Text", "Upload PDF"],
-    horizontal=True
+    horizontal=True,
+    label_visibility="collapsed"
 )
 
 input_text = ""
 pdf_error = None
 
 
+
 # --------------------------------
 # 7. TEXT OR PDF INPUT
 # --------------------------------
 
-if input_mode == "Paste Text":
+with st.container(border=True):
 
-    st.markdown("### ✍️ Enter Your Text")
+    if input_mode == "Paste Text":
 
-    input_text = st.text_area(
-        "Paste your article or text below:",
-        placeholder="Start typing or paste your lengthy text here...",
-        height=250,
-        key="input_text"
-    )
+        st.markdown(
+            '<div class="section-heading">✍️ Enter Your Text</div>',
+            unsafe_allow_html=True
+        )
 
-else:
+        input_text = st.text_area(
+            "Paste your article or document below:",
+            placeholder="Start typing or paste your lengthy text here...",
+            height=250,
+            key="input_text"
+        )
 
-    st.markdown("### 📎 Upload Your PDF")
+    else:
 
-    uploaded_pdf = st.file_uploader(
-        "Choose a PDF document",
-        type=["pdf"],
-        help="Upload a text-based PDF document to summarize."
-    )
+        st.markdown(
+            '<div class="section-heading">📎 Upload Your PDF</div>',
+            unsafe_allow_html=True
+        )
 
-    if uploaded_pdf is not None:
+        uploaded_pdf = st.file_uploader(
+            "Choose a PDF document",
+            type=["pdf"],
+            help="Upload a text-based PDF document to summarize."
+        )
 
-        try:
+        st.caption(
+            "Supports text-based PDF documents. "
+            "Scanned PDFs and image-only documents are not currently supported."
+        )
 
-            with st.spinner("Extracting text from your PDF..."):
+        if uploaded_pdf is not None:
 
-                pdf_stream = BytesIO(uploaded_pdf.getvalue())
+            try:
 
-                pdf_result = extract_text_from_pdf(pdf_stream)
+                with st.spinner("Extracting text from your PDF..."):
 
-                input_text = pdf_result["text"]
+                    pdf_stream = BytesIO(uploaded_pdf.getvalue())
 
-            st.success(
-                "PDF uploaded and text extracted successfully!"
-            )
+                    pdf_result = extract_text_from_pdf(pdf_stream)
 
-            # Display PDF information.
-            col1, col2, col3 = st.columns(3)
+                    input_text = pdf_result["text"]
 
-            with col1:
-                st.metric(
-                    "Total Pages",
-                    pdf_result["total_pages"]
+                st.success(
+                    "PDF uploaded and text extracted successfully!"
                 )
 
-            with col2:
-                st.metric(
-                    "Pages With Text",
-                    pdf_result["pages_with_text"]
-                )
+                col1, col2, col3 = st.columns(3)
 
-            with col3:
-                st.metric(
-                    "Empty Pages",
-                    len(pdf_result["empty_pages"])
-                )
-
-            # Display extracted text.
-            with st.expander("View Extracted PDF Text"):
-
-                st.text(input_text[:5000])
-
-                if len(input_text) > 5000:
-                    st.caption(
-                        "Preview limited to the first 5,000 characters."
+                with col1:
+                    st.metric(
+                        "Total Pages",
+                        pdf_result["total_pages"]
                     )
 
-            if pdf_result["empty_pages"]:
+                with col2:
+                    st.metric(
+                        "Pages Containing Text",
+                        pdf_result["pages_with_text"]
+                    )
 
-                st.warning(
-                    "No text was extracted from pages: "
-                    f"{pdf_result['empty_pages']}"
-                )
+                with col3:
+                    st.metric(
+                        "Empty Pages",
+                        len(pdf_result["empty_pages"])
+                    )
 
-        except ValueError as error:
+                with st.expander("View Extracted PDF Text"):
 
-            pdf_error = str(error)
+                    st.text(input_text[:5000])
 
-        except Exception as error:
+                    if len(input_text) > 5000:
+                        st.caption(
+                            "Preview limited to the first 5,000 characters."
+                        )
 
-            pdf_error = f"Unable to process the PDF: {error}"
+                if pdf_result["empty_pages"]:
+
+                    st.warning(
+                        "No text was extracted from pages: "
+                        f"{pdf_result['empty_pages']}"
+                    )
+
+            except ValueError as error:
+
+                pdf_error = str(error)
+
+            except Exception as error:
+
+                pdf_error = f"Unable to process the PDF: {error}"
+
 
 
 # --------------------------------
@@ -270,8 +493,22 @@ else:
 
 original_word_count = count_words(input_text)
 
-st.caption(
-    f"Original Word Count: {original_word_count} words"
+st.markdown(
+    f"""
+    <div style="
+        color: #A5A7B5;
+        font-size: 14px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    ">
+        📊 Original Word Count:
+        <span style="color: #B9A7FF; font-weight: 700;">
+            {original_word_count}
+        </span>
+        words
+    </div>
+    """,
+    unsafe_allow_html=True
 )
 
 
@@ -279,14 +516,24 @@ st.caption(
 # 9. SUMMARY SETTINGS
 # --------------------------------
 
-st.markdown("### ⚙️ Summary Settings")
+st.markdown(
+    '<div class="section-heading">⚙️ Summary Settings</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="section-description">'
+    'Customize the length and presentation of your summary.'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 col1, col2 = st.columns(2)
 
 with col1:
 
     summary_length = st.selectbox(
-        "Choose Summary Length",
+        "Summary Length",
         ["Short", "Medium", "Detailed"]
     )
 
@@ -297,15 +544,15 @@ with col2:
         ["Paragraph", "Bullet Points"]
     )
 
-st.write("")
-
 
 # --------------------------------
 # 10. SUMMARY GENERATION
 # --------------------------------
 
+st.write("")
+
 summarize_button = st.button(
-    "✨ Generate Summary",
+    "✨  Generate Summary",
     use_container_width=True,
     type="primary"
 )
@@ -319,10 +566,13 @@ if summarize_button:
     elif not input_text.strip():
 
         if input_mode == "Upload PDF":
+
             st.warning(
                 "Please upload a PDF before generating a summary."
             )
+
         else:
+
             st.warning(
                 "Please enter some text before generating a summary."
             )
@@ -355,10 +605,8 @@ if summarize_button:
 
             else:
 
-                # Store the original AI-generated summary.
                 st.session_state.summary = generated_summary.strip()
 
-                # Store input and selected settings.
                 st.session_state.summary_input = input_text
                 st.session_state.summary_source = input_mode
                 st.session_state.summary_length = summary_length
@@ -386,10 +634,17 @@ if summarize_button:
 
 st.divider()
 
-st.markdown("### 📋 Generated Summary")
+st.markdown(
+    '<div class="section-heading">📋 Generated Summary</div>',
+    unsafe_allow_html=True
+)
 
-# Check whether the summary belongs to the current input
-# and the currently selected settings.
+st.markdown(
+    '<div class="section-description">'
+    'Your AI-generated summary and document statistics.'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 summary_is_current = (
     st.session_state.summary
@@ -403,65 +658,139 @@ if summary_is_current:
 
     raw_summary = st.session_state.summary
 
-    # Format summary according to selected style.
     if summary_style == "Bullet Points":
-
         display_summary = format_summary_as_bullets(raw_summary)
-
     else:
-
         display_summary = raw_summary
 
     summary_word_count = count_words(raw_summary)
 
+    if original_word_count > 0:
+        reduction = (
+            (original_word_count - summary_word_count)
+            / original_word_count
+        ) * 100
+    else:
+        reduction = 0
+
+    # --------------------------------
+    # ANALYTICS CARDS
+    # --------------------------------
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            label="📄 Original Words",
+            value=f"{original_word_count:,}"
+        )
+
+    with col2:
+        st.metric(
+            label="📝 Summary Words",
+            value=f"{summary_word_count:,}"
+        )
+
+    with col3:
+        st.metric(
+            label="📉 Text Reduction",
+            value=f"{reduction:.1f}%"
+        )
+
+    st.write("")
+
+    # --------------------------------
+    # SUMMARY CONTENT CARD
+    # --------------------------------
+
     with st.container(border=True):
 
-        # Display formatted summary.
-        if summary_style == "Bullet Points":
+        st.markdown(
+            """
+            <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                margin-bottom:18px;
+            ">
+                <span style="
+                    color:#B9A7FF;
+                    font-size:13px;
+                    font-weight:700;
+                    letter-spacing:1px;
+                ">
+                    AI GENERATED RESULT
+                </span>
+                <span style="
+                    background:rgba(139,108,255,0.13);
+                    color:#B9A7FF;
+                    padding:5px 11px;
+                    border-radius:20px;
+                    font-size:11px;
+                    font-weight:600;
+                ">
+                    READY
+                </span>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
-            st.markdown(display_summary)
-
-        else:
-
-            st.write(display_summary)
+        st.markdown(display_summary)
 
         st.divider()
 
-        st.caption(
-            f"Summary Word Count: {summary_word_count} words"
-        )
-
-        # Calculate text reduction using the raw summary.
-        if original_word_count > 0:
-
-            reduction = (
-                (original_word_count - summary_word_count)
-                / original_word_count
-            ) * 100
-
-            st.caption(
-                f"Text Reduction: {reduction:.1f}%"
-            )
-
-        # Download summary in the selected format.
         st.download_button(
             label="📥 Download Summary",
             data=display_summary,
             file_name="AI_Summary.txt",
-            mime="text/plain"
+            mime="text/plain",
+            use_container_width=True
         )
 
 else:
 
+    # --------------------------------
+    # EMPTY SUMMARY STATE
+    # --------------------------------
+
     with st.container(border=True):
 
-        st.write(
-            "Your AI-generated summary will appear here."
-        )
+        # Use st.html() to render HTML directly.
+        # This prevents the markup from appearing as a code block.
 
-        st.caption(
-            "Generate a new summary to see your selected settings."
-        )
+        st.html("""
+        <div style="
+            text-align:center;
+            padding:35px 15px;
+        ">
+
+            <div style="
+                font-size:42px;
+                margin-bottom:12px;
+            ">
+                📄
+            </div>
+
+            <div style="
+                font-size:18px;
+                font-weight:650;
+                color:#E8EAF0;
+                margin-bottom:8px;
+            ">
+                Your summary will appear here
+            </div>
+
+            <div style="
+                font-size:13px;
+                color:#9294A5;
+            ">
+                Add your content, choose your settings
+                and generate your first summary.
+            </div>
+
+        </div>
+        """)
 
 
 # --------------------------------
@@ -470,7 +799,10 @@ else:
 
 st.divider()
 
-st.markdown(
-    "<center>AI Text Summarizer | Developed using Python and Streamlit</center>",
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div class="footer">
+    <span>AI Text Summarizer</span>
+    &nbsp;|&nbsp;
+    Built with Python, Streamlit and Transformers
+</div>
+""", unsafe_allow_html=True)
