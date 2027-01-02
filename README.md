@@ -6,7 +6,7 @@ An AI-powered text summarization application built with Python and Streamlit. It
 
 ## 🚀 Live Demo
 
-[**AI Text Summarizer — Open Live App**](https://ai-text-summarizer-project.streamlit.app/))
+[**AI Text Summarizer — Open Live App**](https://ai-text-summarizer-project.streamlit.app/)
 
 
 
