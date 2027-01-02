@@ -4,6 +4,10 @@
 
 An AI-powered text summarization application built with Python and Streamlit. It converts lengthy documents into concise, meaningful summaries using a hybrid summarization approach.
 
+## 🚀 Live Demo
+
+[**AI Text Summarizer — Open Live App**](https://ai-text-summarizer-project.streamlit.app/))
+
 
 
 Users can paste text or upload PDF documents, choose their preferred summary length, and download the generated results.
